@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(frame)
+add_library(node SHARED IMPORTED)
+set_target_properties(node PROPERTIES IMPORTED_LOCATION "${LIBNODE_DIR}/bin/${ANDROID_ABI}/libnode.so")
+add_library(frame SHARED src/main/cpp/frame.cpp)
+target_include_directories(frame PRIVATE "${LIBNODE_DIR}/include/node")
+target_link_libraries(frame node log)
+target_link_options(frame PRIVATE "-Wl,-z,max-page-size=16384")

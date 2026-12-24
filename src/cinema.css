@@ -1,0 +1,170 @@
+#frameContent { padding-bottom:146px }
+.desktopFrame header { position:fixed; z-index:12; app-region:drag; background:#0d0e12f7; border-bottom:1px solid #ffffff0f }
+.desktopFrame header .topline { height:60px; padding:0 162px 0 25px; width:100%; max-width:none }
+.desktopFrame header .brand { font-size:24px; gap:5px }
+.desktopFrame header .brand img { width:30px }
+.desktopFrame header .profile img { width:33px; height:33px }
+.desktopFrame header button,.desktopFrame nav,.windowControls { app-region:no-drag }
+.desktopFrame .tools { gap:6px }
+.desktopFrame .tools .icon svg { width:20px }
+.windowControls { position:fixed; z-index:55; top:0; right:6px; height:60px; display:flex; align-items:center; gap:4px }
+.windowControls:before { content:''; width:1px; height:23px; background:#ffffff22; margin-right:6px }
+.windowControls button { border-radius:7px; color:#d5d5da; width:41px; height:36px }
+.windowControls button:hover { color:white; background:#ffffff19 }
+.windowControls button:last-child:hover { background:#df3a39 }
+.desktopFrame:has(.windowControls) .playerTop { padding-right:155px }
+.desktopFrame .subpage { padding-top:106px }
+.desktopFrame .playerTop,.desktopFrame .embedded>div:first-child { app-region:drag }
+.desktopFrame .playerTop :is(button,input,select,a),.desktopFrame .embedded :is(button,select,a) { app-region:no-drag }
+.desktopFrame header nav { background:#17171bf7; backdrop-filter:none }
+.desktopFrame .grid .tile { content-visibility:auto; contain-intrinsic-size:auto 350px }
+.desktopFrame .grid .poster { contain:paint }
+.grid .rating,.grid .save { backdrop-filter:none }
+.episodeRanges { display:flex; gap:6px; margin:0 0 12px; flex-wrap:wrap }
+.episodeRanges button { font-size:12px; font-weight:700; padding:6px 9px; color:#babac4; border-radius:5px; background:#ffffff08 }
+.episodeRanges button[aria-pressed=true] { color:#ff8172; background:#ff503c22 }
+.episodeRanges button:hover { background:#ffffff18 }
+.episodePicker .episodeGrid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; max-height:unset; overflow:visible }
+.episodePicker .episodeGrid button { font-size:12px; padding:6px 1px; min-height:34px }
+.episodePicker .episodeGrid button:hover { background:#ffffff1a }
+@media(max-width:500px){
+  .episodePicker .episodeGrid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+.onlinePlayer .playerTop { height:68px; padding:0 3% }
+.onlinePlayer .playerBottom { height:84px; padding:5px 3% }
+.player .error { width:min(510px,94%); max-height:72vh; overflow:auto; gap:14px; text-align:center }
+.player .error p,.videoChoices small { font-size:14px; color:var(--dim) }
+.videoChoices { min-width:0; width:100%; display:grid; gap:12px; margin-top:17px }
+.videoChoices form { min-width:0; display:flex; background:#0b0b0e; border:1px solid var(--border); border-radius:8px; align-items:center; overflow:hidden }
+.videoChoices form input { min-width:0; font-size:14px; flex:1; padding:12px; outline-offset:-3px }
+.videoChoices form button { padding:10px 12px; font-size:13px }
+.videoChoices button:hover { color:#ff705e }
+.sourceResults { max-height:210px; overflow:auto; text-align:left }
+.sourceResults button { padding:10px 3px; display:flex; text-align:left; font-size:14px; justify-content:start; width:100%; border-bottom:1px solid var(--border) }
+.sourceResults small { display:block; font-size:12px; margin-top:4px }
+.moreItems { display:flex; margin:34px auto }
+.overview { max-height:108px; overflow:auto }
+.searchDialog .results { max-height:45dvh }
+.searchDialog .results img { object-position:50% 30% }
+.results .missing { width:90px; height:56px }
+.detailsDialog .detailArt { overflow:hidden }
+.detailsDialog .detailArt img { object-position:50% 24% }
+.settingsPanel .youtubeGear { height:38px; width:100%; margin-top:12px; padding:0; font-size:14px }
+.player.youtubeMenu .screen iframe { pointer-events:auto; height:calc(100% - 130px); top:65px }
+.player.youtubeMenu .screen { cursor:auto }
+.player.youtubeMenu .playerTop { height:65px; padding-block:8px; background:#141416 }
+.player.youtubeMenu .playerBottom { height:65px; padding-block:8px; background:#141416 }
+.player.youtubeMenu .playerBottom>input { display:none }
+.player.youtubeMenu .controls { margin:0 }
+.player.youtubeMenu .bigPlay { display:none }
+header nav {
+  position:fixed; z-index:12; left:50%; right:auto; bottom:20px; transform:translateX(-50%);
+  display:flex; width:min(890px,94%); gap:4px; padding:7px; background:#161619ed;
+  border:1px solid #ffffff20; border-radius:17px; backdrop-filter:blur(24px);
+  box-shadow:0 10px 38px #0009,inset 0 1px #ffffff08
+}
+header nav button { flex:1; flex-direction:column; gap:5px; height:58px; color:#b8b8c2; font-size:12px; font-weight:650; border-radius:10px }
+header nav button svg { display:block }
+header nav button:after { display:none }
+header nav button.current { color:#ff6553; background:#ff503c18 }
+header nav button:hover { background:#fff1 }
+header .tools { margin-left:auto }
+.toast { bottom:116px }
+.subpage h1 small { font-size:17px; color:#a0a0a8; font-weight:550; margin-left:6px }
+.hero .backdrop img { animation:appear .38s var(--ease) both }
+.slide-mf-solyaris .backdrop img { object-position:50% 42% }
+.subpage .tabs button { padding:10px 14px }
+.editProfile .field { font-weight:550; border-color:#ffffff20; border-radius:8px; height:48px; background:#101013; transition:border-color .2s }
+.editProfile .field:focus-within { outline:none; border-color:var(--profile) }
+.movieChoice { position:relative; min-width:0 }
+.movieChoice .field { gap:9px; padding:4px 11px }
+.movieChoice input { width:0; flex:1; min-width:0; outline:none; text-overflow:ellipsis }
+.movieChoice .field img { width:24px; height:34px; border-radius:3px }
+.choiceMenu {
+  position:absolute; z-index:4; left:0; right:0; top:78px; max-height:235px; overflow:auto;
+  border:1px solid #ffffff20; border-radius:8px; padding:6px; background:#222228; box-shadow:0 15px 40px #0009
+}
+.choiceMenu button { width:100%; justify-content:flex-start; text-align:left; font-size:13px; padding:6px; border-radius:6px }
+.choiceMenu button:hover,.choiceMenu button:focus-visible { background:#ffffff0d }
+.choiceMenu img { width:32px; height:46px; border-radius:4px }
+.choiceMenu small { display:block; font-size:12px; color:var(--dim); margin-top:3px }
+.choiceMenu span { display:block; padding:12px; color:var(--dim) }
+.bannerTabs { display:flex; align-items:center; gap:14px }
+.bannerTabs button { color:var(--dim); font-size:13px }
+.bannerTabs button:first-child { margin-left:auto }
+.bannerTabs [aria-pressed=true] { color:var(--profile) }
+.editProfile .bannerChoices { display:flex; gap:10px; overflow-x:auto; padding:6px 5px 10px; margin:4px -4px 9px; scrollbar-width:thin }
+.bannerChoices button { flex:0 0 106px; overflow:hidden }
+.bannerChoices button img { width:100%; aspect-ratio:1.9; object-fit:cover }
+.services a,.services strong { display:flex; align-items:center; gap:7px }
+.webSearch a { font-size:12px; padding:6px 8px; min-height:34px }
+.searchDialog .webSearch { padding-bottom:12px }
+.results img { object-fit:cover }
+.settingsPanel {
+  position:absolute; width:270px; bottom:105px; right:4%; padding:18px; background:#19191ef7; box-shadow:0 10px 40px #0009;
+  border:1px solid #ffffff24; border-radius:8px; font-size:14px; max-height:65vh; overflow-y:auto
+}
+.settingsPanel>span { display:block; margin-top:12px; color:var(--dim) }
+.settingsPanel label { display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--border); margin-top:14px }
+.settingsPanel select { font:inherit; border:0; background:#2e2e33; padding:5px 8px; border-radius:5px }
+.settingsPanel input[type=checkbox] { width:18px; height:18px }
+.qualities { display:grid; margin:10px -5px 0 }
+.qualities button { justify-content:space-between; padding:7px 8px; border-radius:5px }
+.qualities button:hover { background:#ffffff12 }
+.qualities [aria-pressed=true] { color:#ff7868 }
+@media(max-width:860px){
+  header nav { bottom:10px; padding:5px; gap:1px; border-radius:12px }
+  header nav button { height:53px; font-size:10px; border-radius:8px }
+  .subpage .filters { flex-direction:column-reverse; align-items:stretch }
+}
+@media(max-width:650px){
+  header nav { width:calc(100% - 14px); bottom:max(8px,env(safe-area-inset-bottom)) }
+  header nav button { height:46px; padding:0 }
+  header nav button svg { width:19px; height:19px }
+  header nav button span { display:none }
+  .hero h1.long { font-size:27px }
+  .movieChoice { margin-bottom:15px }
+  .subpage .tabs button { font-size:12px; padding:9px }
+  .subpage .rowTitle h1 small { font-size:13px; margin-left:0 }
+  .controls span { font-size:11px }
+  .settingsPanel { bottom:80px }
+}
+
+.cinemaRoot:fullscreen { background:black; width:100%; height:100% }
+.cinemaRoot .playerTop { padding:12px 18px; min-height:66px; background:#0b0b0dec; flex-wrap:wrap; gap:9px; z-index:2 }
+.cinemaRoot .now { max-width:clamp(110px,22%,330px); min-width:0; font-size:15px; line-height:1.35; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+.cinemaRoot .now small { overflow:hidden; text-overflow:ellipsis }
+.cinemaRoot .viewerMenu { gap:5px; flex-wrap:wrap }
+.cinemaRoot .viewerMenu .icon { width:32px; height:36px }
+.cinemaRoot .viewerMenu select { max-width:144px; font-size:13px }
+.viewerMenu select,.episodeGrid button,.episodeRanges button { outline-offset:2px }
+.viewerMenu select:focus-visible,.episodeGrid button:focus-visible,.episodeRanges button:focus-visible { outline:2px solid #ff8b76 }
+.cinemaRoot .providerFrame { width:100%; height:100%; padding-top:82px; background:black }
+.cinemaRoot .providerFrame iframe { border:0; width:100%; height:100% }
+.cinemaRoot .providerFrame .loader { position:absolute; top:48%; left:48% }
+.cinemaRoot .onlinePlayer .playerTop { height:auto }
+.cinemaRoot .loader { pointer-events:none }
+.cinemaRoot .error { max-height:60dvh; overflow:auto }
+.cinemaRoot .playerBottom { z-index:1 }
+.cinemaRoot .people { margin-left:auto }
+.legacy { display:flex; gap:10px; flex-wrap:wrap }
+@media(max-width:1050px){
+  .cinemaRoot .now { max-width:155px }
+  .cinemaRoot .viewerMenu select { max-width:116px }
+  .cinemaRoot .people { flex-basis:auto }
+}
+@media(max-width:680px){
+  .cinemaRoot .playerTop { padding:8px; align-content:start; gap:4px }
+  .cinemaRoot .viewerMenu { flex:1 0 100%; gap:3px }
+  .cinemaRoot .viewerMenu select { min-width:0; flex:1 1 74px; padding:6px 3px; height:37px }
+  .cinemaRoot .now { max-width:68% }
+  .cinemaRoot .providerFrame { padding-top:135px }
+  .cinemaRoot .error { margin-top:100px }
+  .cinemaRoot .controls .icon { width:30px }
+  .cinemaRoot .controls { gap:3px }
+  .cinemaRoot .controls span { font-size:11px }
+  .cinemaRoot .people { margin-left:6px }
+}
+
+.frameStatus { position:absolute; top:62px; left:22px; background:#141417; font-size:12px; color:#bfbfc5; padding:2px 6px; pointer-events:none }
+@media(max-width:680px){.frameStatus {top:112px}}

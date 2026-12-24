@@ -1,0 +1,121 @@
+dialog { background:#18181d; color:inherit; border:1px solid #ffffff1a; border-radius:8px; padding:0; width:min(530px,94%); max-width:none; max-height:94dvh; overflow:auto; overscroll-behavior:contain; box-shadow:0 24px 120px #000b; animation:rise .28s var(--ease) }
+dialog::backdrop { background:#050609bc; backdrop-filter:blur(8px); animation:appear .24s }
+.dialogBody { position:relative }
+dialog .close { position:absolute; right:14px; top:14px; width:36px; height:36px; z-index:2; background:#14141ac7 }
+dialog .close:hover { background:#34343b!important }
+.pad { padding:32px }
+.pad h2 { margin:0 40px 18px 0; overflow-wrap:anywhere }
+.pad p { color:#bdbdc6; margin-bottom:22px; font-size:15px; line-height:1.55 }
+.pad .field,.pad .searchField { background:#101015; height:46px; margin-top:9px }
+.pad .plain { margin-top:12px }
+.pad .meta { margin-bottom:18px }
+.pad .actions .glass,.pad .actions .primary { padding:0 15px; height:48px; font-size:14px; gap:7px }
+.pad .actions .save { width:48px; flex-basis:48px }
+.detailArt { aspect-ratio:2/1; position:relative }
+.detailArt::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 62%,#18181d) }
+.detailArt img,.detailArt .missing { width:100%; height:100%; position:absolute }
+.detailsDialog .pad { padding-top:0; position:relative; margin-top:-4px }
+.profileForm .field { margin-bottom:22px }
+.avatars { display:flex; flex-wrap:wrap; gap:13px; margin:22px 0 }
+.avatars button { border-radius:50% }
+.avatars [aria-pressed=true] { outline:2px solid var(--accent); outline-offset:3px }
+.profileForm .plain { display:flex; margin-top:22px }
+.drop { border:1px dashed #ffffff47; background:#ffffff05; padding:30px 14px; border-radius:8px; display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center; cursor:pointer; position:relative; margin-bottom:20px; overflow-wrap:anywhere }
+.drop strong { max-width:100% }
+.drop:hover { background:#ffffff0b }
+.drop input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer }
+.drop small { color:var(--dim) }
+.pad p[role=alert] { color:#ff6556 }
+.event { font-size:15px }
+.event small,.results small { margin-top:4px }
+.searchDialog .pad { padding:18px 22px 12px }
+.searchDialog .searchField { margin:0 44px 18px 0 }
+.results { max-height:60dvh; overflow:auto }
+.results button { padding:10px 6px; text-align:left; width:100%; justify-content:flex-start; border-bottom:1px solid #ffffff10; gap:16px; font-weight:650; overflow-wrap:anywhere }
+.results button:hover { background:#ffffff09 }
+.results button svg { margin-left:auto }
+.results img,.results .missing { width:90px; height:56px; flex-shrink:0; border-radius:6px; overflow:hidden }
+.results .missing strong { display:none }
+
+.pickDialog { width:min(420px,95%); overflow-x:hidden }
+.picker { padding:26px 26px 18px; text-align:center }
+.picker>h2 { text-align:left; font-size:21px; padding-right:25px }
+.participants,.participants>div,.pickFoot,.voteButtons,.matched { display:flex; align-items:center; justify-content:space-between }
+.participants { margin:10px 0 16px; gap:14px }
+.participants>div { padding-left:6px; flex-wrap:wrap; justify-content:start }
+.participants .avatar { margin-left:-6px; border:2px solid #18181d }
+.participants .plain { font-size:14px; height:32px }
+.deck { height:clamp(280px,54dvh,486px); position:relative; perspective:1000px; isolation:isolate; margin:0 auto; max-width:345px }
+.under,.swipeCard { position:absolute; inset:0; overflow:hidden; border-radius:8px; background:#222; box-shadow:0 10px 28px #08080b80 }
+.swipeCard { cursor:grab; user-select:none; touch-action:none; transition:transform .28s var(--ease); animation:swipeIn .27s var(--ease) }
+.swipeCard:active { cursor:grabbing }
+.under { transform:translate(1%,1%) rotate(2deg) scale(.99); filter:brightness(.55) }
+.deck img,.deck .missing { width:100%; height:100%; pointer-events:none }
+.swipeTitle { position:absolute; bottom:0; width:100%; text-align:left; padding:90px 20px 22px; background:linear-gradient(transparent,#07070ae6 68%,#070709) }
+.swipeTitle h2,.matched h2 { margin-bottom:8px; font-size:22px; overflow-wrap:anywhere }
+.swipeTitle .meta { gap:8px; font-size:13px }
+.swipeTitle .meta b { font-size:14px }
+.swipeTitle .meta small { display:none }
+.stamp { position:absolute; right:30px; top:30px; border-radius:50%; display:grid; place-items:center; background:#1b1b1fcc; width:74px; height:74px }
+.stamp svg { width:42px; height:42px }
+.stamp.like { left:30px; background:var(--accent) }
+.voteButtons { justify-content:center; gap:28px; margin:20px 0 14px }
+.voteButtons button.icon { width:60px; height:60px; background:#ffffff10; border:1px solid #ffffff15 }
+.voteButtons button:last-child { background:var(--accent) }
+.voteButtons button:last-child:hover { background:#ff7560 }
+.pickFoot { color:var(--dim); font-size:13px }
+.pickFoot button:hover { color:white }
+.matched { flex-direction:column; gap:12px }
+.matched .primary { margin-top:10px }
+.matchPicture { width:100%; aspect-ratio:16/9; position:relative; margin-bottom:12px }
+.matchPicture img,.matchPicture .missing { width:100%; height:100%; border-radius:8px }
+.matchPicture svg { position:absolute; bottom:-16px; left:calc(50% - 23px); color:var(--accent); filter:drop-shadow(0 3px 6px #0008); animation:swipeIn .5s }
+@keyframes swipeIn { from { transform:scale(.94); opacity:.5 } }
+
+.player { position:fixed; z-index:20; inset:0; display:grid; place-items:center; background:#000; animation:appear .22s; font-variant-numeric:tabular-nums }
+.screen { position:absolute; inset:0; cursor:pointer; display:grid; place-items:center }
+.screen video,.screen iframe { width:100%; height:100%; border:0; position:absolute; pointer-events:none; object-fit:contain }
+.playerTop,.playerBottom { position:absolute; width:100%; padding:28px 4%; transition:opacity .32s }
+.playerTop,.people,.controls { display:flex; align-items:center; gap:14px }
+.playerTop { top:0; background:linear-gradient(#000c,transparent); padding-bottom:60px }
+.playerBottom { bottom:0; background:linear-gradient(transparent,#000e); padding-top:50px }
+.now { font-size:19px; font-weight:750; max-width:50%; overflow-wrap:anywhere }
+.people { margin-left:auto; gap:9px }
+.people>span { border-radius:50%; margin-left:-5px }
+.people .speaking { outline:2px solid #82f2ae }
+.people .plain { margin-inline:12px; color:white }
+.people .live { background:#ffffff24; color:#82f2ae }
+.controls { margin-top:10px; gap:10px }
+.controls span { font-size:15px; margin-right:auto }
+.player input { accent-color:var(--accent); width:100%; cursor:pointer; height:6px }
+.controls input { max-width:100px }
+.player .bigPlay { position:relative; width:80px; height:80px; background:#ffffff30; backdrop-filter:blur(12px); border:1px solid #ffffff44 }
+.idle { cursor:none }
+.idle .playerTop,.idle .playerBottom { opacity:0; pointer-events:none }
+.idle .screen { cursor:none }
+.loader { background:none; width:48px; height:48px; border:4px solid #ffffff40; border-top-color:white; border-radius:50%; animation:spin .85s linear infinite }
+.error { display:grid; justify-items:center; gap:22px; position:relative; padding:25px; background:#121216; border-radius:8px }
+.toast { z-index:50; position:fixed; bottom:34px; left:50%; transform:translateX(-50%); background:#323239; border:1px solid var(--border); padding:14px 22px; border-radius:8px; box-shadow:0 6px 25px #0007; text-align:center; font-size:15px; animation:appear .18s; width:max-content; max-width:90% }
+@media (max-width:680px) {
+  .pad { padding:24px 18px }
+  .pad .actions .glass,.pad .actions .primary { padding:0 8px; height:44px; font-size:13px }
+  .picker { padding:20px 17px 14px }
+  .picker>h2 { font-size:18px }
+  .deck { max-width:315px; height:clamp(245px,53dvh,459px) }
+  .swipeTitle { padding:70px 14px 18px }
+  .swipeTitle .meta { font-size:12px }
+  .voteButtons { margin:16px 0 12px }
+  .voteButtons button.icon { width:53px; height:53px }
+  .playerTop,.playerBottom { padding:16px 12px }
+  .playerTop { gap:5px; flex-wrap:wrap }
+  .playerTop .now { font-size:15px; max-width:74% }
+  .people { flex-basis:100%; justify-content:flex-end; padding-left:8px }
+  .controls input { display:none }
+  .controls { gap:2px }
+  .controls .icon { width:35px }
+  .controls svg { width:19px }
+  .controls span { font-size:13px }
+  .toast { bottom:94px; font-size:13px }
+  .results img,.results .missing { width:70px; height:44px }
+  .results button { font-size:14px }
+}

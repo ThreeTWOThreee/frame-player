@@ -1,0 +1,77 @@
+{
+  "name": "frame-cinema",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Frame. Личный кинотеатр",
+  "author": "Frame",
+  "main": "desktop.cjs",
+  "private": true,
+  "version": "1.6.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs --dev",
+    "build": "vite build",
+    "android": "npm run build && node build/android.mjs",
+    "exe": "npm run build && electron-builder --win dir --x64 && node build/package.mjs",
+    "catalog": "node build/anime-index.mjs && node build/film-index.mjs && node build/classics.mjs",
+    "lan": "node server.mjs --lan",
+    "start": "node server.mjs",
+    "check:catalog": "node tests/catalog.mjs",
+    "check:live": "node tests/live.mjs",
+    "check:desktop": "node tests/live.mjs --electron --release",
+    "test": "node tests/state.mjs && node tests/providers.mjs && node tests/local.mjs && node tests/recovery.mjs && node tests/seasons.mjs && node tests/transport.mjs && node tests/interface.mjs && node tests/catalog.mjs",
+    "check:lists": "node tests/lists.mjs",
+    "check:windows": "node tests/windows.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "dashjs": "^5.0.3",
+    "@fontsource-variable/manrope": "^5.2.5",
+    "express": "^5.1.0",
+    "gsap": "^3.15.1",
+    "hls.js": "^1.6.13",
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.1",
+    "vite": "^7.1.6"
+  },
+  "build": {
+    "appId": "cinema.frame.desktop",
+    "productName": "Frame",
+    "directories": {
+      "output": "release/1.6.0-test"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop.cjs",
+      "preload.cjs",
+      "provider-status.cjs",
+      "online.cjs",
+      "server.mjs",
+      "rutube.mjs",
+      "catalog.js",
+      "library.json",
+      "anime.json",
+      "cinema.json",
+      "sources.json",
+      "classics.json",
+      "hunter.json",
+      "media.js",
+      "positions.mjs",
+      "preferences.js",
+      "content.json"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "build/frame.ico"
+    }
+  }
+}

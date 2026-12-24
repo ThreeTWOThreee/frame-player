@@ -1,0 +1,39 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'cinema.frame.mobile'
+    compileSdk 36
+    ndkVersion '27.0.12077973'
+    defaultConfig {
+        applicationId 'cinema.frame.mobile'
+        minSdk 26
+        targetSdk 36
+        versionName '1.6.0'
+        versionCode 10600
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+        externalNativeBuild {
+            cmake {
+                arguments "-DLIBNODE_DIR=" + System.getenv('FRAME_NODE_DIR'), "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake { path file('CMakeLists.txt'); version '3.22.1' }
+    }
+    signingConfigs {
+        frame {
+            storeFile file(System.getenv('FRAME_KEY_STORE') ?: 'missing.jks')
+            storePassword System.getenv('FRAME_KEY_PASSWORD')
+            keyAlias 'frame'
+            keyPassword System.getenv('FRAME_KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.frame }
+    }
+    sourceSets { main { assets.srcDirs += 'generatedAssets' } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
